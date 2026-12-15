@@ -1,0 +1,7 @@
+{
+    "document_path": "C:\\Users\\muham\\OneDrive\\Desktop\\WebScraping\\Task 18 (RAG)\\Project Report.pdf",
+    "document_hash": "13a87e8c1c740640f23174dc7360bf9de801319fad69ce4d0b2c142907b0f6b5",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+}

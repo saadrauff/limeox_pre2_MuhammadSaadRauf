@@ -1,0 +1,182 @@
+[
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 1 END-TO-END NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION PROJECT Technical Project Report Artificial Intelligence • Machine Learning • Natural Language Processing Final selected classifier: TF-IDF K-Means + RoBERTa Submitted By: Muhammad Saad Rauf",
+        "page": 1,
+        "chunk_number": 1
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 2 Abstract This project implements an end-to-end news article processing pipeline covering multi-source data collection, cleaning, automatic summarization, feature engineering, unsupervised clustering, cluster labeling, transformer-based classification, and evaluation. The objective is to transform a large collection of unstructured news articles into structured, labeled data and train a model that predicts a news category from an article title and summary. The recorded project dataset contains 107,589 successfully summarized article records used in the clustering and labeling experiments. The project investigated three feature representations—TF-IDF, semantic embeddings, and a hybrid representation—and applied MiniBatch K-Means, DBSCAN, and Agglomerative/Hierarchical clustering. Four classifier pipelines were compared. The final selected classifier is TF-IDF K-Means + RoBERTa, which provides",
+        "page": 2,
+        "chunk_number": 1
+    },
+    {
+        "text": "omerative/Hierarchical clustering. Four classifier pipelines were compared. The final selected classifier is TF-IDF K-Means + RoBERTa, which provides five distinct categories: Entertainment, Health, Lifestyle, Science, and Technology. The report presents the available clustering distributions and model evaluation results. Where exact per-representation DBSCAN metrics were not preserved in the available experiment records, this is explicitly identified rather than replaced with estimated values. 1. Introduction News publishers generate a continuous stream of articles with different writing styles, formats, topics, and levels of detail. Manually categorizing such large volumes is difficult to scale. This project uses Natural Language Processing and machine learning to automate the stages from article collection to category prediction. 1.1 Problem Statement The project addresses the challenge of collecting at least 50,000 news articles, cleaning and summarizing their content, converting",
+        "page": 2,
+        "chunk_number": 2
+    },
+    {
+        "text": "Problem Statement The project addresses the challenge of collecting at least 50,000 news articles, cleaning and summarizing their content, converting article text into numerical representations, discovering topic groups through unsupervised learning, assigning meaningful labels, and training a transformer classifier to categorize unseen articles. 1.2 Objectives  Collect a large and diverse news dataset from multiple online sources.  Clean, validate, and deduplicate the collected records.  Generate concise summaries containing no more than five sentences.  Represent article titles and summaries using statistical and semantic features.  Compare centroid-based, density-based, and hierarchical clustering.  Generate human-readable cluster labels and manually validate them.  Train and compare transformer-based news classification pipelines.  Evaluate the selected model using a separate test set and standard metrics. 2. Overall System Architecture Pipeline Stage Main Operation Output",
+        "page": 2,
+        "chunk_number": 3
+    },
+    {
+        "text": "es.  Evaluate the selected model using a separate test set and standard metrics. 2. Overall System Architecture Pipeline Stage Main Operation Output Data Scraping Collect article text and metadata from multiple sources Raw CSV + scraping summary Data Cleaning Remove invalid/duplicate records and normalize text Clean CSV + cleaning summary Summarization Generate concise article summaries through Gemini API Summarized records + API statistics Feature Engineering Generate TF-IDF, semantic, and hybrid representations Processed data / feature matrices Clustering Apply K-Means, DBSCAN, and Hierarchical clustering Cluster IDs and evaluation results Cluster Labeling Generate labels from representative articles and validate them Labeled cluster dataset Classification Fine-tune and compare transformer classifiers Trained model checkpoints Evaluation Evaluate models on held-out test data Metrics, reports, confusion matrices",
+        "page": 2,
+        "chunk_number": 4
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 3 3. Data Collection The scraping workflow used multiple news sources and supported feed-based collection, request-based page extraction, and browser automation for pages requiring rendered content. The project history records 40 sources. The raw collection was approximately 110,000 records. 3.1 Article Fields The recorded schema includes article_id, title, URL, source, author, description, content, scraped_at, and content_hash. These fields preserve the article identity, source information, content, and metadata needed for downstream processing. 3.2 Collection Reliability  Failed and inaccessible pages were tracked separately from successful records.  Retry and checkpoint mechanisms supported long-running scraping tasks.  Duplicate detection reduced repeated article records.  Collection outputs and scraping statistics were stored separately. 4. Data Cleaning and Validation The cleaning stage",
+        "page": 3,
+        "chunk_number": 1
+    },
+    {
+        "text": "ced repeated article records.  Collection outputs and scraping statistics were stored separately. 4. Data Cleaning and Validation The cleaning stage removed unusable records, identified duplicate articles, normalized text, handled HTML entities and tags, and validated required fields. Raw and cleaned datasets were preserved separately. Cleaning Measure Recorded Result Input records 110,000 Invalid records removed 2 Duplicate records removed 49 Final cleaned records 109,949 The final cleaned dataset retained the required article identity and text fields, including article_id, title, URL, source, content, scraped_at, and content_hash. 5. Article Summarization The summarization stage generated concise summaries from article information. The final recorded configuration used Google's Gemini API with the gemini-3.1-flash-lite model. The prompt and processing settings targeted three to five sentences and included batching, controlled concurrency, and retries. Summarization Parameter",
+        "page": 3,
+        "chunk_number": 2
+    },
+    {
+        "text": "e prompt and processing settings targeted three to five sentences and included batching, controlled concurrency, and retries. Summarization Parameter Recorded Configuration Provider / Model Google Gemini / gemini-3.1-flash-lite Batch size 20 Workers 8 Maximum input length 6,000 characters Summary length 3–5 sentences Temperature 0.2 Retry attempts 4 Summarization Outcome Articles Successful summaries 107,589 Failed / remaining summaries 2,360 The 107,589 successful summaries alone exceed the PRD's minimum collection target of 50,000. The failed/remaining records are documented separately and are not counted as successful summaries.",
+        "page": 3,
+        "chunk_number": 3
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 4 6. Feature Engineering Three feature representations were developed to compare lexical and semantic similarity: TF-IDF, semantic embeddings, and a hybrid representation combining both. 6.1 TF-IDF Features  Maximum features: 20,000.  N-gram range: unigrams and bigrams (1, 2).  Minimum document frequency: 2.  Maximum document frequency: 0.98.  Truncated SVD: 100 components in the recorded TF-IDF feature workflow. 6.2 Semantic Features Semantic features were generated using all-MiniLM-L6-v2. Each embedding contains 384 dimensions. Title and summary information were combined with a 2:1 title-to-summary weighting, giving the headline stronger influence. 6.3 Hybrid Features The hybrid representation combined 384-dimensional semantic embeddings with 100-dimensional TF-IDF/SVD features, producing a 484-dimensional representation. The recorded weighting was 0.7 semantic and 0.3 TF-IDF, implemented",
+        "page": 4,
+        "chunk_number": 1
+    },
+    {
+        "text": "100-dimensional TF-IDF/SVD features, producing a 484-dimensional representation. The recorded weighting was 0.7 semantic and 0.3 TF-IDF, implemented through square-root weighting and L2 normalization. IncrementalPCA reduced the 484-dimensional representation to 50 dimensions, retaining approximately 46.5592% explained variance. 7. Clustering Methodology and Experiments Clustering was conducted independently on all three feature representations: TF-IDF, semantic, and hybrid. Three algorithm families were explored: MiniBatch K-Means (centroid-based), DBSCAN (density-based), and Agglomerative/Hierarchical clustering. This enabled comparison of how the representation and clustering strategy affected the discovered groups. Feature Representation Clustering Algorithms Applied Purpose TF-IDF MiniBatch K-Means, DBSCAN, Agglomerative/Hierarchical Lexical / term-based similarity Semantic MiniBatch K-Means, DBSCAN, Agglomerative/Hierarchical Contextual / semantic similarity Hybrid MiniBatch",
+        "page": 4,
+        "chunk_number": 2
+    },
+    {
+        "text": "ical Lexical / term-based similarity Semantic MiniBatch K-Means, DBSCAN, Agglomerative/Hierarchical Contextual / semantic similarity Hybrid MiniBatch K-Means, DBSCAN, Agglomerative/Hierarchical Combined lexical and semantic similarity 7.1 MiniBatch K-Means: Category Distribution The K-Means experiments used 12 cluster IDs per representation. After cluster labeling and category consolidation, the article-level category distributions below were recorded across 107,589 articles. The number of final human-readable categories differs by representation because the clusters were labeled according to their dominant shared topics. Representatio n Final label Articles Share TF-IDF Technology 78,804 73.25% TF-IDF Science 9,645 8.96% TF-IDF Health 7,973 7.41% TF-IDF Lifestyle & Society 7,268 6.76% TF-IDF Entertainment & Media 3,899 3.62% Semantic Technology 83,276 77.40% Semantic Health 8,787 8.17% Semantic Entertainment & Media 7,844 7.29% Semantic Science 7,682 7.14%",
+        "page": 4,
+        "chunk_number": 3
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 5 Hybrid Technology 87,015 80.88% Hybrid Health 12,010 11.16% Hybrid Science 8,564 7.96% The TF-IDF K-Means labeling produced five broad categories, compared with four for semantic K-Means and three for hybrid K-Means in this earlier clustering-label distribution. Technology was the largest category in all three representations, indicating a notable class/topic concentration in the dataset. 7.2 Agglomerative / Hierarchical Clustering: Category Distribution Agglomerative/Hierarchical clustering produced 12 clusters for each representation. The category distributions recorded after cluster labeling are shown below. Representatio n Final label Articles Share TF-IDF Technology 82,937 77.09% TF-IDF Science 13,976 12.99% TF-IDF Health 6,116 5.68% TF-IDF Entertainment & Media 4,560 4.24% Semantic Technology 90,283 83.91% Semantic Entertainment & Media 7,154 6.65% Semantic Education 5,255 4.88% Semantic",
+        "page": 5,
+        "chunk_number": 1
+    },
+    {
+        "text": "ntertainment & Media 4,560 4.24% Semantic Technology 90,283 83.91% Semantic Entertainment & Media 7,154 6.65% Semantic Education 5,255 4.88% Semantic Health 4,897 4.55% Hybrid Technology 82,472 76.65% Hybrid Science 11,112 10.33% Hybrid Sports 7,345 6.83% Hybrid Politics 6,660 6.19% The recorded hierarchical label summaries reported zero missing article IDs and zero missing categories. The average label confidence was approximately 0.926 for TF-IDF and semantic hierarchical labels, and 0.945 for hybrid hierarchical labels. These confidence values refer to the label-generation summary, not classifier test accuracy. 7.3 DBSCAN: Cluster Labeling and Noise Handling DBSCAN was also run for all three representations. Unlike K-Means and Hierarchical clustering, DBSCAN can identify noise points that do not belong to a sufficiently dense group. The cluster-labeling records contained 170 successfully labeled clusters in total: 59 TF-IDF, 42 semantic, and 45 hybrid labels across all algorithms.",
+        "page": 5,
+        "chunk_number": 2
+    },
+    {
+        "text": "he cluster-labeling records contained 170 successfully labeled clusters in total: 59 TF-IDF, 42 semantic, and 45 hybrid labels across all algorithms. Of these, the DBSCAN-specific label counts were 59 for TF-IDF, 18 for semantic, and 21 for hybrid. Twenty-three DBSCAN noise clusters/records were skipped during label generation; 170 eligible clusters were labeled successfully, with zero labeling failures. Representation DBSCAN labels generated Hierarchical labels Total labels across methods* TF-IDF 59 12 83 Semantic 18 12 42 Hybrid 21 12 45 Total 98 36 170 *The total-label column includes the K-Means labels as well: 12 per representation (36 total). 7.4 Detailed Hybrid DBSCAN Parameter Run A separate recorded hybrid DBSCAN parameter run on the full 107,589-record feature set provides additional detail about the effect of epsilon. These values belong to that specific hybrid run and should not be interpreted as the final classifier results or as the per-representation December comparison.",
+        "page": 5,
+        "chunk_number": 3
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 6 DBSCAN setting Clusters Assigned Noise / unassigned Silhouette Davies- Bouldin Calinski- Harabasz eps = 0.35 182 44,047 63,542 0.01620 1.37310 75.88458 eps = 0.50 1 107,157 432 N/A† N/A† N/A† eps = 0.65 Failed — — N/A N/A N/A †The eps = 0.50 run collapsed almost all records into one giant cluster, so the multi-cluster internal metrics were not meaningful. The eps = 0.65 run exceeded available memory during graph construction (approximately 1.97 GiB allocation requested) and did not complete. 7.5 Internal Clustering Metrics: Recorded Hybrid Run The following metric comparison comes from a separately recorded hybrid representation run. K-Means and Agglomerative used 12 clusters; DBSCAN values correspond to eps = 0.35. Metrics should be interpreted together with cluster counts, noise proportions, and manual inspection. Algorithm / setting Evaluation data Clusters Silhouette Davies- Bouldin",
+        "page": 6,
+        "chunk_number": 1
+    },
+    {
+        "text": "reted together with cluster counts, noise proportions, and manual inspection. Algorithm / setting Evaluation data Clusters Silhouette Davies- Bouldin Calinski- Harabasz MiniBatch K- Means 107,589 records 12 0.13811 2.60240 474.35946 Agglomerative 5,000 sampled records 12 0.11387 2.74675 416.22812 DBSCAN eps=0.35 107,589 records 182 0.01620 1.37310 75.88458 These are hybrid-run metrics only. They are not presented as TF-IDF or semantic metrics. The DBSCAN eps = 0.50 result produced one cluster and eps = 0.65 failed; therefore, their internal metrics are not available. 7.6 Clustering Findings  TF-IDF K-Means produced the broadest category coverage in the recorded K-Means label distribution (five categories).  Semantic K-Means produced four categories, while Hybrid K-Means produced three in that particular labeling run.  Hierarchical clustering produced 12 cluster IDs for each representation, later summarized into four human-readable categories per representation.  DBSCAN produced a",
+        "page": 6,
+        "chunk_number": 2
+    },
+    {
+        "text": "stering produced 12 cluster IDs for each representation, later summarized into four human-readable categories per representation.  DBSCAN produced a variable number of density-based groups and noise points; some parameter settings collapsed into a single giant cluster or exceeded available memory.  Technology dominated the article distribution across all three feature representations, indicating a strong topic imbalance.  Clustering evaluation was not based on a single metric; cluster distributions, noise handling, label quality, and manual inspection were also considered. 8. Cluster Labeling and Manual Validation Representative articles were sampled from each cluster using article titles and summaries. Groq API access with the openai/gpt-oss-20b model assisted in generating concise category names. The labels were subsequently reviewed manually for relevance, ambiguity, overlap, and misleading assignments. Labeling statistic Recorded result Clusters discovered for labeling 193",
+        "page": 6,
+        "chunk_number": 3
+    },
+    {
+        "text": "iewed manually for relevance, ambiguity, overlap, and misleading assignments. Labeling statistic Recorded result Clusters discovered for labeling 193 Eligible clusters labeled 170 DBSCAN noise skipped 23 Successful labels 170 Label-generation failures 0 Low-confidence/manual-review flags in labeling log 0 The later review of the Hybrid Hierarchical classification pipeline identified incorrect or misleading category assignments. This is an important distinction: a label-generation log with no low-confidence flags does not guarantee that every category",
+        "page": 6,
+        "chunk_number": 4
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 7 assignment is semantically correct. The manual review findings were therefore used when deciding which classifier should be selected. 9. Model Architecture and Training Methodology Four transformer-based classification pipelines were developed and compared using clustering-derived category labels. The models were trained using article titles and generated summaries as input text to predict the corresponding news categories. The selected model uses the TF-IDF K-Means clustering approach for category generation and a RoBERTa-based transformer for supervised classification. The final model predicts five categories: Entertainment, Health, Lifestyle, Science, and Technology. The dataset was divided into three subsets:  Training set: 75,308 articles (70%)  Validation set: 16,137 articles (15%)  Testing set: 16,138 articles (15%) The training set was used to train the classifier, the validation set",
+        "page": 7,
+        "chunk_number": 1
+    },
+    {
+        "text": "%)  Validation set: 16,137 articles (15%)  Testing set: 16,138 articles (15%) The training set was used to train the classifier, the validation set was used to monitor performance and select the best checkpoint, and the testing set was kept separate for final evaluation. The best validation performance was obtained at epoch 6, with 94.13% validation accuracy and 0.8948 macro F1-score. The best-performing checkpoint was retained for the final model. The same general training and evaluation process was followed when comparing the four classification pipelines. The final model was selected by considering category coverage, classification performance, and label quality rather than accuracy alone. Model Clustering / labels Transformer Classes Model 1 TF-IDF + K-Means RoBERTa 5: Entertainment, Health, Lifestyle, Science, Technology Model 2 Semantic + K-Means RoBERTa 6: Business, Entertainment, Health, Science, Society, Technology Model 3 Hybrid + K-Means RoBERTa 4: Business,",
+        "page": 7,
+        "chunk_number": 2
+    },
+    {
+        "text": "ogy Model 2 Semantic + K-Means RoBERTa 6: Business, Entertainment, Health, Science, Society, Technology Model 3 Hybrid + K-Means RoBERTa 4: Business, Entertainment, Science, Technology Model 4 Hybrid Hierarchical DistilBERT multilingual 4: Politics, Science, Sports, Technology The selected TF-IDF K-Means experiment is associated with the Google Colab notebook `Tfidf K-Means.ipynb`. The selected final model uses five categories and is the only model whose weights were retained for final submission. 10. Model Comparison and Evaluation Results All four models were evaluated on their respective held-out test sets. The metrics below are reported exactly as recorded in the project comparison. Macro averages give equal weight to each category, while weighted averages account for category support. Model Test size Accuracy Macro Precision Macro Recall Macro F1 Weighted F1 TF-IDF K-Means + RoBERTa 16,138 93.99% 0.8926 0.8878 0.8901 0.9399 Semantic K-Means + RoBERTa 16,138 93.04% 0.8567 0.8973",
+        "page": 7,
+        "chunk_number": 3
+    },
+    {
+        "text": "Recall Macro F1 Weighted F1 TF-IDF K-Means + RoBERTa 16,138 93.99% 0.8926 0.8878 0.8901 0.9399 Semantic K-Means + RoBERTa 16,138 93.04% 0.8567 0.8973 0.8759 0.9315 Hybrid K-Means + RoBERTa 16,139 94.07% 0.8892 0.9081 0.8982 0.9409 Hybrid Hierarchical + DistilBERT 16,139 95.539% 0.9163 0.8972 0.9061 0.9546 The Hybrid Hierarchical + DistilBERT model obtained the highest numerical test accuracy, but it was not selected because the underlying category labels contained incorrect/misleading assignments identified during review. This demonstrates why classifier metrics must be interpreted together with data and label quality.",
+        "page": 7,
+        "chunk_number": 4
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 8 10.1 Dataset Splits and Validation Model Training Validation Testing Split TF-IDF K-Means + RoBERTa 75,308 16,137 16,138 70 / 15 / 15 Semantic K-Means + RoBERTa 60,464 16,137 16,138 70 / 15 / 15 Hybrid K-Means + RoBERTa — — 16,139 70 / 15 / 15 Hybrid Hierarchical + DistilBERT 75,312 16,138 16,139 70 / 15 / 15 10.2 Selected TF-IDF K-Means + RoBERTa : Per-Class Results The final selected model's per-class test performance is shown below. Support indicates the number of test examples in each category. Category Precision Recall F1-score Support Entertainment 0.8870 0.8573 0.8719 925 Health 0.9011 0.8734 0.8870 1,043 Lifestyle 0.8960 0.9052 0.9005 2,541 Science 0.8091 0.8321 0.8204 917 Technology 0.9700 0.9710 0.9705 10,712 Technology achieved the strongest per-class F1-score (0.9705), while Science was the most challenging of the five categories (F1-score 0.8204). This pattern is consistent with",
+        "page": 8,
+        "chunk_number": 1
+    },
+    {
+        "text": "rongest per-class F1-score (0.9705), while Science was the most challenging of the five categories (F1-score 0.8204). This pattern is consistent with the category imbalance observed in the clustered dataset. 10.3 Validation Performance Model Best validation epoch Validation accuracy Validation macro F1 TF-IDF K-Means + RoBERTa 6 0.9413 0.8948 Semantic K-Means + RoBERTa 4 0.9309 0.8761 Hybrid K-Means + RoBERTa Accuracy best: 5; Macro F1 best: 6 0.9392 0.8880 Hybrid Hierarchical + — — —",
+        "page": 8,
+        "chunk_number": 2
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 9 DistilBERT The validation figures for the Hybrid Hierarchical model were not preserved in the comparison summary. Its held-out test metrics are shown in the main model comparison table. 11. Final Model Selection The final selected model is TF-IDF K-Means + RoBERTa. It was selected based on the combined suitability of its category structure, evaluation performance, and labeling quality—not simply the highest single accuracy value. Selection factor TF-IDF K-Means + RoBERTa Why it mattered Category coverage 5 categories: Entertainment, Health, Lifestyle, Science, Technology Provides the desired five-category scope and separates Health from Lifestyle. Test accuracy 93.99% Strong performance, close to the higher- scoring alternatives. Macro F1 0.8901 Balanced class-level performance across the five categories. Weighted F1 0.9399 Strong overall performance under the observed class distribution.",
+        "page": 9,
+        "chunk_number": 1
+    },
+    {
+        "text": "901 Balanced class-level performance across the five categories. Weighted F1 0.9399 Strong overall performance under the observed class distribution. Calibration / inference No extra inference probability multiplier recorded Avoids an additional category-specific calibration dependency used by Hybrid K- Means. Label quality No known issue that disqualified this selected experiment Avoids the known incorrect-label problem identified in Hybrid Hierarchical. The Semantic K-Means model was a runner-up but had lower accuracy (93.04%) and macro F1 (0.8759), and its six- category structure included Society rather than a separate Lifestyle category. Hybrid K-Means achieved slightly higher accuracy (94.07%) and macro F1 (0.8982), but provided only four categories and required a Business probability multiplier (0.44). Hybrid Hierarchical + DistilBERT achieved the highest numerical scores, but its incorrect/misleading label assignments made it unsuitable as the final submission model. Final",
+        "page": 9,
+        "chunk_number": 2
+    },
+    {
+        "text": "tilBERT achieved the highest numerical scores, but its incorrect/misleading label assignments made it unsuitable as the final submission model. Final decision: TF-IDF K-Means + RoBERTa was selected because it best matched the required five-category scope while maintaining strong overall and macro-level performance without relying on the known problematic hierarchical labels.",
+        "page": 9,
+        "chunk_number": 3
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 10 12. Challenges and Solutions Challenge Observed impact Handling / project decision Large-scale scraping Long-running collection and occasional inaccessible pages Multiple source handling, retries, checkpointing, and separate raw outputs. Inconsistent article structure Missing fields, HTML artifacts, encoding and formatting differences Cleaning, normalization, validation, and duplicate removal. LLM API limits / failures Some articles could not be summarized in the same run Batching, controlled concurrency, retry handling, and explicit failed counts; 2,360 summaries remained unsuccessful. Proprietary summarization provider Gemini differs from PRD's open- source LLM recommendation Disclose the implementation deviation and keep credentials in environment variables. High-dimensional features Large sparse TF-IDF and dense embedding matrices increase memory/computation needs Feature limits, SVD,",
+        "page": 10,
+        "chunk_number": 1
+    },
+    {
+        "text": "ironment variables. High-dimensional features Large sparse TF-IDF and dense embedding matrices increase memory/computation needs Feature limits, SVD, batching, normalization, and IncrementalPCA. DBSCAN parameter sensitivity Some settings created many noise points or one giant cluster Compare epsilon settings and document degenerate runs rather than relying on one result. Memory limits in density clustering A DBSCAN parameter run exceeded available memory Record the failed configuration and use resource-aware evaluation. Topic/category imbalance Technology dominates several clustering distributions Use macro F1 and per-class evaluation, not accuracy alone. Incorrect hierarchical labels Classifier learned misleading category targets despite high scores Manual review and rejection of Hybrid Hierarchical as the final model. Different category coverage Models used 4, 5, or 6 categories Select the model whose category structure best fits the intended final scope. 13. Limitations  Exact",
+        "page": 10,
+        "chunk_number": 2
+    },
+    {
+        "text": "gory coverage Models used 4, 5, or 6 categories Select the model whose category structure best fits the intended final scope. 13. Limitations  Exact DBSCAN epsilon-by-epsilon metrics for each of the three feature representations were not preserved in the accessible experiment record; only confirmed label counts and a separate detailed hybrid run are reported.  The detailed internal clustering metrics shown for K-Means, DBSCAN, and Agglomerative refer to a specific hybrid experiment and must not be generalized to TF-IDF or semantic runs.  The dataset shows substantial topic imbalance, especially the high proportion of Technology articles.  The 2,360 unsuccessful summaries reduce the number of records with complete generated summaries.  The final summarization provider is proprietary rather than an open-source model as suggested by the PRD.  Classifier performance depends on the quality and consistency of cluster-derived labels. 14. Improvements and Optimization Strategies Several",
+        "page": 10,
+        "chunk_number": 3
+    },
+    {
+        "text": "PRD.  Classifier performance depends on the quality and consistency of cluster-derived labels. 14. Improvements and Optimization Strategies Several techniques were used to improve processing efficiency, reduce computational requirements, and improve classification reliability.  Batch Processing: Articles were processed in batches during summarization and embedding generation to handle large datasets efficiently.  Dimensionality Reduction: Truncated SVD and Incremental PCA were used to reduce feature dimensions and manage memory requirements.  Text Feature Optimization: TF-IDF feature limits and n-gram settings were configured to capture useful textual information while controlling feature size.  Checkpointing and Retries: Checkpoints and retry mechanisms helped resume long-running scraping and processing tasks without restarting completed work.  Model Selection: Four classification pipelines were compared, and the final model was selected based on category coverage, macro",
+        "page": 10,
+        "chunk_number": 4
+    },
+    {
+        "text": "ng completed work.  Model Selection: Four classification pipelines were compared, and the final model was selected based on category coverage, macro F1-score, overall accuracy, and label quality.  Manual Label Validation: Cluster labels were reviewed to identify incorrect or misleading category assignments before selecting the final classifier.",
+        "page": 10,
+        "chunk_number": 5
+    },
+    {
+        "text": "NEWS ARTICLE PROCESSING, CLUSTERING AND CLASSIFICATION Project Technical Project Report | 11  Class-wise Evaluation: Precision, recall, and F1-score were examined for individual categories to identify weaker classes and the impact of class imbalance. 15. Reproducibility, Security and Submission The project should preserve configuration files, JSON summaries, intermediate datasets, train/validation/test splits, model checkpoints, training logs, and evaluation reports. Paths and important parameters should be configurable. API credentials must be stored in environment variables and excluded from GitHub and the final archive. The PRD requires one ZIP archive containing the complete project root, including raw, cleaned, processed, clustered, and split datasets, scripts, configuration files, model checkpoints, the best model, and logs. The README should explain installation, API-key setup, dataset paths, configuration parameters, and how to run each stage independently. 16. Conclusion and",
+        "page": 11,
+        "chunk_number": 1
+    },
+    {
+        "text": "ADME should explain installation, API-key setup, dataset paths, configuration parameters, and how to run each stage independently. 16. Conclusion and Future Work The project implemented an end-to-end news processing workflow and compared three feature representations—TF-IDF, semantic, and hybrid—using MiniBatch K-Means, DBSCAN, and Agglomerative/Hierarchical clustering. It then compared four transformer classification pipelines. The final selected classifier, TF-IDF K-Means + RoBERTa, uses five categories and achieved 93.99% test accuracy, 0.8901 macro F1, and 0.9399 weighted F1. Future work includes improving topic balance, refining DBSCAN parameter selection, preserving a complete per- representation clustering metrics table in machine-readable experiment summaries, expanding manual label validation, and improving handling of out-of-scope news. The final model should continue to be evaluated on unseen articles from sources not overrepresented in the training data. Appendix A — Key",
+        "page": 11,
+        "chunk_number": 2
+    },
+    {
+        "text": "cope news. The final model should continue to be evaluated on unseen articles from sources not overrepresented in the training data. Appendix A — Key Project Statistics Measure Recorded value News sources reported 40 Raw cleaning input 110,000 Cleaned articles 109,949 Successful summaries 107,589 Failed / remaining summaries 2,360 Article records used in clustering label distributions 107,589 Feature representations TF-IDF, Semantic, Hybrid Clustering algorithms MiniBatch K-Means, DBSCAN, Agglomerative/Hierarchical Compared classifier pipelines 4 Final selected classifier TF-IDF K-Means + RoBERTa Final selected classes 5 Appendix B — Notes on Result Interpretation  A cluster ID is not the same as a final human-readable category. The clustering runs used 12 cluster IDs in K- Means/Hierarchical experiments, while the labeled category counts differed by representation.  DBSCAN can mark records as noise; the number of generated labels therefore differs from the number of density",
+        "page": 11,
+        "chunk_number": 3
+    },
+    {
+        "text": "ry counts differed by representation.  DBSCAN can mark records as noise; the number of generated labels therefore differs from the number of density clusters or total articles.  The detailed DBSCAN and internal metric table in Section 7.4–7.5 refers to a separately recorded hybrid run. It is not a substitute for missing per-representation metrics.  Model test metrics belong to different label spaces and category counts. They should be compared with category coverage and label quality, not accuracy alone.  The Hybrid Hierarchical model's higher test score does not override the identified ground-truth labeling problem. *****************************************",
+        "page": 11,
+        "chunk_number": 4
+    }
+]
