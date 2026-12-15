@@ -1,0 +1,8 @@
+{
+    "Energy": 0,
+    "Health": 1,
+    "Market/Stocks": 2,
+    "Other": 3,
+    "Politics": 4,
+    "Technology": 5
+}

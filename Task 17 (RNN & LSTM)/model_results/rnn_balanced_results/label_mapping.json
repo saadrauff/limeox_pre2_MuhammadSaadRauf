@@ -1,0 +1,18 @@
+{
+    "label_to_id": {
+        "Energy": 0,
+        "Health": 1,
+        "Market/Stocks": 2,
+        "Other": 3,
+        "Politics": 4,
+        "Technology": 5
+    },
+    "id_to_label": {
+        "0": "Energy",
+        "1": "Health",
+        "2": "Market/Stocks",
+        "3": "Other",
+        "4": "Politics",
+        "5": "Technology"
+    }
+}

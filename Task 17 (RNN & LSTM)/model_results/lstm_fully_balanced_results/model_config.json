@@ -1,0 +1,25 @@
+{
+    "model": "Optimized LSTM",
+    "vocabulary_size": 20000,
+    "max_sequence_length": 80,
+    "embedding_dimension": 48,
+    "hidden_dimension": 48,
+    "dropout": 0.3,
+    "batch_size": 256,
+    "epochs": 3,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss",
+    "balancing": "WeightedRandomSampler",
+    "samples_per_epoch": 78577,
+    "classes": [
+        "Energy",
+        "Health",
+        "Market/Stocks",
+        "Other",
+        "Politics",
+        "Technology"
+    ],
+    "device": "cpu",
+    "seed": 42
+}

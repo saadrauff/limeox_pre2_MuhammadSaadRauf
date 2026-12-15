@@ -1,0 +1,18 @@
+{
+    "Model": "Simple RNN",
+    "Accuracy": 0.7734734734734735,
+    "Precision_Macro": 0.520356383340046,
+    "Recall_Macro": 0.2974471542692659,
+    "F1_Macro": 0.31790868633301334,
+    "Training_Time_Seconds": 3266.3577740192413,
+    "Test_Time_Seconds": 2.510124683380127,
+    "Epochs": 10,
+    "Vocabulary_Size": 30000,
+    "Embedding_Dimension": 128,
+    "Hidden_Size": 128,
+    "Batch_Size": 128,
+    "Max_Sequence_Length": 200,
+    "Training_Samples": 79920,
+    "Validation_Samples": 9990,
+    "Testing_Samples": 9990
+}

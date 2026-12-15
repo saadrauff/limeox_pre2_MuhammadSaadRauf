@@ -1,0 +1,40 @@
+{
+    "Model": "Balanced Simple RNN",
+    "Accuracy": 0.7136312735416879,
+    "Macro_Precision": 0.3742767254450981,
+    "Macro_Recall": 0.4117660317657253,
+    "Macro_F1": 0.3872588090182303,
+    "Weighted_Precision": 0.7530793892168273,
+    "Weighted_Recall": 0.7136312735416879,
+    "Weighted_F1": 0.7293561973024033,
+    "Best_Epoch": 8,
+    "Best_Validation_Macro_F1": 0.403674928424441,
+    "Training_Time_Seconds": 3885.1136813163757,
+    "Test_Time_Seconds": 2.702613353729248,
+    "Vocabulary_Size": 30000,
+    "Embedding_Dimension": 128,
+    "Hidden_Size": 128,
+    "Dropout": 0.3,
+    "Batch_Size": 128,
+    "Max_Sequence_Length": 200,
+    "Training_Samples": 78577,
+    "Validation_Samples": 9822,
+    "Testing_Samples": 9823,
+    "Training_Sampling": "Inverse-frequency WeightedRandomSampler",
+    "Class_Names": [
+        "Energy",
+        "Health",
+        "Market/Stocks",
+        "Other",
+        "Politics",
+        "Technology"
+    ],
+    "Original_Class_Distribution": {
+        "Technology": 64870,
+        "Other": 24788,
+        "Health": 3165,
+        "Politics": 2686,
+        "Market/Stocks": 1472,
+        "Energy": 1241
+    }
+}

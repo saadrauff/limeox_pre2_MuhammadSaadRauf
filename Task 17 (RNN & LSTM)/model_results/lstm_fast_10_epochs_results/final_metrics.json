@@ -1,0 +1,15 @@
+{
+    "model": "Fast Optimized LSTM",
+    "best_epoch": 10,
+    "best_validation_macro_f1": 0.48021723040250336,
+    "test_loss": 0.8905270772102551,
+    "accuracy": 0.7187213682174488,
+    "macro_precision": 0.43542488771982407,
+    "macro_recall": 0.5725052405980927,
+    "macro_f1": 0.47666598858401105,
+    "weighted_f1": 0.7430918947443556,
+    "training_time_minutes": 2.043229885896047,
+    "training_records": 78577,
+    "validation_records": 9822,
+    "testing_records": 9823
+}

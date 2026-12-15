@@ -1,0 +1,19 @@
+{
+    "model": "Simple RNN",
+    "vocab_size": 30000,
+    "embedding_dim": 128,
+    "hidden_size": 128,
+    "num_classes": 6,
+    "max_length": 200,
+    "dropout": 0.3,
+    "classes": [
+        "Energy",
+        "Health",
+        "Market/Stocks",
+        "Other",
+        "Politics",
+        "Technology"
+    ],
+    "best_epoch": 8,
+    "seed": 42
+}

@@ -1,0 +1,22 @@
+{
+    "model": "Optimized LSTM",
+    "accuracy": 0.4559706810546676,
+    "test_loss": 1.281423039925404,
+    "macro_precision": 0.31194883289156444,
+    "macro_recall": 0.48305215793884204,
+    "macro_f1": 0.3292383342338303,
+    "weighted_f1": 0.5133801287570146,
+    "best_validation_macro_f1": 0.3308521384543641,
+    "training_time_seconds": 46.28846025466919,
+    "cleaned_records": 98222,
+    "training_records": 78577,
+    "validation_records": 9822,
+    "test_records": 9823,
+    "samples_per_epoch": 78577,
+    "vocabulary_size": 20000,
+    "max_sequence_length": 80,
+    "embedding_dimension": 48,
+    "hidden_dimension": 48,
+    "batch_size": 256,
+    "epochs": 3
+}

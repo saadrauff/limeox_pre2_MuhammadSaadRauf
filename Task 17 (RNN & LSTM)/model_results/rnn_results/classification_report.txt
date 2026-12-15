@@ -1,0 +1,12 @@
+               precision    recall  f1-score   support
+
+       Energy       0.23      0.02      0.04       126
+       Health       0.29      0.12      0.17       320
+Market/Stocks       0.50      0.01      0.03       149
+        Other       0.70      0.61      0.66      2527
+     Politics       0.59      0.09      0.15       270
+   Technology       0.80      0.93      0.86      6598
+
+     accuracy                           0.77      9990
+    macro avg       0.52      0.30      0.32      9990
+ weighted avg       0.74      0.77      0.74      9990
