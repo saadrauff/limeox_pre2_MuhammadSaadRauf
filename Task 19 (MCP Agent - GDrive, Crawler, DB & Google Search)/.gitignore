@@ -1,0 +1,7 @@
+﻿.env
+gcp-oauth.keys.json
+gdrive_token.json
+.venv/
+__pycache__/
+students.db
+*.pyc
